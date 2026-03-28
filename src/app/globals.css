@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Typography: brand.kifiya.com — Montserrat (body), Raleway (headings) */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #02404f;
+  --color-brand-secondary: #eb7d23;
+  --color-brand-dark: #0a1a1f;
+  --color-brand-light: #f3f5f6;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Kifiya UI tokens — aligned with https://brand.kifiya.com/
+ * Colors: Primary #02404F, Secondary #EB7D23, Dark #0A1A1F, Light #F3F5F6
+ * Spacing: 4px base; sections 48–64px; components 16–24px padding, 12px related gaps
+ */
+:root {
+  --brand-primary: #02404f;
+  --brand-secondary: #eb7d23;
+  --brand-dark: #0a1a1f;
+  --brand-light: #f3f5f6;
+
+  --background: var(--brand-light);
+  --foreground: var(--brand-dark);
+  --card: #ffffff;
+  --card-foreground: var(--brand-dark);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-dark);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-light);
+  /* Secondary: brand orange #EB7D23 — use for CTAs, accents (readable text: dark on orange) */
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-dark);
+  --muted: #e4eaec;
+  --muted-foreground: #3d5258;
+  --accent: color-mix(in srgb, var(--brand-secondary) 16%, var(--brand-light));
+  --accent-foreground: var(--brand-dark);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d5dde0;
+  --input: #d5dde0;
+  --ring: var(--brand-primary);
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-secondary);
+  --chart-3: #0d5f73;
+  --chart-4: #f0a062;
+  --chart-5: #063542;
+  --radius: 0.5rem;
+  /* Sidebar: “white logo on Peacock Green” (brand hub) */
+  --sidebar: var(--brand-primary);
+  --sidebar-foreground: var(--brand-light);
+  --sidebar-primary: var(--brand-secondary);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: rgb(255 255 255 / 0.12);
+  --sidebar-accent-foreground: var(--brand-light);
+  --sidebar-border: rgb(255 255 255 / 0.18);
+  --sidebar-ring: var(--brand-secondary);
+}
+
+.dark {
+  --background: var(--brand-dark);
+  --foreground: var(--brand-light);
+  --card: #121c20;
+  --card-foreground: var(--brand-light);
+  --popover: #121c20;
+  --popover-foreground: var(--brand-light);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-light);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-dark);
+  --muted: rgb(255 255 255 / 0.08);
+  --muted-foreground: #a8b5ba;
+  --accent: color-mix(in srgb, var(--brand-secondary) 28%, var(--brand-dark));
+  --accent-foreground: var(--brand-light);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: var(--brand-secondary);
+  --chart-1: #3a9daf;
+  --chart-2: var(--brand-secondary);
+  --chart-3: #067d92;
+  --chart-4: #f0a062;
+  --chart-5: #6b8790;
+  --sidebar: #022a35;
+  --sidebar-foreground: var(--brand-light);
+  --sidebar-primary: var(--brand-secondary);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: var(--brand-light);
+  --sidebar-border: rgb(255 255 255 / 0.14);
+  --sidebar-ring: var(--brand-secondary);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
